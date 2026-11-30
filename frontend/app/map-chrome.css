@@ -2254,3 +2254,23 @@ button.basemap-switcher[aria-pressed="true"] {
     padding-right: 0.75rem;
   }
 }
+
+/* —— UX-BATCH-2026-11-30 —— */
+
+/* STORY-DESKTOP-FOOTER-BAR-1: the same solid bar behind Share / Close on
+   desktop (panel inset 16px). Mobile rule above is unchanged. */
+@media (min-width: 900px) {
+  .map-view-detail::after {
+    content: "";
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+    height: 60px;
+    margin: -60px -16px 0;
+    background: #fff;
+    border-top: 1px solid var(--line, rgba(11, 30, 58, 0.12));
+    box-shadow: 0 1.5rem 0 0 #fff;
+    pointer-events: none;
+  }
+}

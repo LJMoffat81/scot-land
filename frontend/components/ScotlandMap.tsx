@@ -1021,9 +1021,12 @@ export default function ScotlandMap() {
   // SITE-CLICK-FALLTHROUGH-1: HLS / LDP site card (no place lookup).
   const [siteCard, setSiteCard] = useState<SiteCardData | null>(null);
   /** UX-BATCH r2: site-card camera target, consumed once by its effect. */
-  const pendingSiteCameraRef = useRef<{ lng: number; lat: number } | null>(
-    null,
-  );
+  // PLACE-PIN-CLEAR-1: a phone map tap reuses it at the peek detent.
+  const pendingSiteCameraRef = useRef<{
+    lng: number;
+    lat: number;
+    detent?: PanelDetent;
+  } | null>(null);
   const [siteCameraSeq, setSiteCameraSeq] = useState(0);
 
   const [contextOn, setContextOn] = useState<Record<string, boolean>>({});
@@ -1648,6 +1651,13 @@ export default function ScotlandMap() {
         const detent = opts.fromAddressSearch ? "half" : "peek";
         placeDetentMemory = detent;
         setPanelDetent(detent);
+        // PLACE-PIN-CLEAR-1: a phone map tap (no fly) recentres on the pin
+        // above the card, zoom kept. The camera effect sits after the padding
+        // effect, so the padding easeTo cannot cancel it.
+        if (!opts.fly && narrow && !opts.keepCollapsed) {
+          pendingSiteCameraRef.current = { lng, lat, detent };
+          setSiteCameraSeq((n) => n + 1);
+        }
       }
       if (!panelHistoryRef.current) {
         pushMapUrl({
@@ -2137,7 +2147,7 @@ export default function ScotlandMap() {
       essential: true,
       padding: mapPanelPadding({
         panelOpen: true,
-        detent: "half",
+        detent: target.detent ?? "half",
         collapsed: false,
       }),
     };

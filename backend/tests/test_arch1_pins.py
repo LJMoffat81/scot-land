@@ -678,6 +678,17 @@ _YET_WORDING_1_FRONTEND_ALLOW = frozenset(
 )
 
 
+# UX-BATCH-2026-11-30 — place pin recentre (peek) and desktop story bar,
+# plus their e2e spec. Add-only allow-set (bookkeeping; listed in the PR body).
+_UX_BATCH_2026_11_30_FRONTEND_ALLOW = frozenset(
+    [
+        "frontend/components/ScotlandMap.tsx",
+        "frontend/app/map-chrome.css",
+        "frontend/e2e/ci/ux-batch-2026-11-30.spec.ts",
+    ]
+)
+
+
 def test_p6_no_forbidden_frontend_or_shallow():
     changed = _files_changed_vs_main()
     for rel in changed:
@@ -712,6 +723,7 @@ def test_p6_no_forbidden_frontend_or_shallow():
                 | _SCHEDULE_DETECT_BASE_1_FRONTEND_ALLOW
                 | _UX_BATCH_2026_11_20_FRONTEND_ALLOW
                 | _YET_WORDING_1_FRONTEND_ALLOW
+                | _UX_BATCH_2026_11_30_FRONTEND_ALLOW
             ):
                 pytest.fail(f"P6: frontend file changed: {rel}")
             continue

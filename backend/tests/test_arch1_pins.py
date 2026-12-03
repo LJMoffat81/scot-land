@@ -678,6 +678,20 @@ _YET_WORDING_1_FRONTEND_ALLOW = frozenset(
 )
 
 
+# UX-PICKS-2026-12-02 batch B — not-found page, empty search submit line, plus
+# its e2e spec and the named AGR-on pin. Add-only allow-set (bookkeeping; PR body).
+_UX_PICKS_2026_12_02_B_FRONTEND_ALLOW = frozenset(
+    [
+        "frontend/app/globals.css",
+        "frontend/app/not-found.tsx",
+        "frontend/components/ScotlandMap.tsx",
+        "frontend/lib/notFoundCopy.ts",
+        "frontend/e2e/ci/lookup-deadlines-1a.spec.ts",
+        "frontend/e2e/ci/ux-picks-2026-12-02-b.spec.ts",
+    ]
+)
+
+
 # UX-BATCH-2026-11-30 — place pin recentre (peek) and desktop story bar,
 # plus their e2e spec. Add-only allow-set (bookkeeping; listed in the PR body).
 _UX_BATCH_2026_11_30_FRONTEND_ALLOW = frozenset(
@@ -710,6 +724,7 @@ def test_p6_no_forbidden_frontend_or_shallow():
         if rel.startswith("frontend/"):
             if rel not in (
                 _ARCH2B_R3A_FRONTEND_ALLOW
+                | _UX_PICKS_2026_12_02_B_FRONTEND_ALLOW
                 | _ARCH2B_R3B_FRONTEND_ALLOW
                 | _SRC_B_FRONTEND_ALLOW
                 | _SRC_C_FRONTEND_ALLOW

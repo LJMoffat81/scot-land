@@ -1122,6 +1122,8 @@ export default function ScotlandMap() {
    */
   const [builtupMaskCatalogGap, setBuiltupMaskCatalogGap] = useState(false);
   const [searchNoMatch, setSearchNoMatch] = useState(false);
+  /** SEARCH-EMPTY-COPY-1: line shown after an empty search submit. */
+  const [searchEmptyNote, setSearchEmptyNote] = useState<string | null>(null);
   const [searchFocused, setSearchFocused] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [liveMessage, setLiveMessage] = useState("");
@@ -2331,10 +2333,19 @@ export default function ScotlandMap() {
     if (overrideQ == null && q !== query) setQuery(q);
     if (overrideQ != null) setQuery(q);
     if (!q) {
-      // Idea 80 / T-P2: empty search is refused with the same postcode-only line.
-      setSuggestNote(POSTCODES_ONLY);
+      // SEARCH-EMPTY-COPY-1: with place search on, the empty line is the
+      // search hint; without it, the postcode-only line (Idea 80 / T-P2).
+      // Read, do not bump, the lookup generation: an empty submit must not
+      // orphan an in-flight lookup's loading state.
+      const generation = lookupGen.current;
+      clearSuggestions();
+      setSearchNoMatch(false);
+      const { agr } = await fetchCapabilities();
+      if (generation !== lookupGen.current) return;
+      setSearchEmptyNote(agr ? SEARCH_HINT_SR : POSTCODES_ONLY);
       return;
     }
+    setSearchEmptyNote(null);
     const coords = parseCoordinates(q);
     if (coords) {
       const generation = ++lookupGen.current;
@@ -6336,11 +6347,13 @@ export default function ScotlandMap() {
             onChange={(event) => {
               setQuery(event.target.value);
               setSearchNoMatch(false);
+              setSearchEmptyNote(null);
               setSearchLookupError(null);
               scheduleSuggest(event.target.value);
             }}
             onBlur={() => {
               setSearchFocused(false);
+              setSearchEmptyNote(null);
               window.setTimeout(() => {
                 // Search submit owns the Try again note. loadSuggestions also
                 // bumps suggestGen (debounce), and must not cancel this clear.
@@ -6418,6 +6431,16 @@ export default function ScotlandMap() {
             aria-live="polite"
           >
             {PLACE_CARD_NO_MATCH}
+          </p>
+        ) : null}
+        {searchEmptyNote ? (
+          <p
+            className="search-empty-submit"
+            data-testid="search-empty-submit"
+            role="status"
+            aria-live="polite"
+          >
+            {searchEmptyNote}
           </p>
         ) : null}
         {(suggestions.length > 0 || suggestNote || suggesting) && (

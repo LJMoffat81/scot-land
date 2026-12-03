@@ -123,7 +123,11 @@ import {
   prefersReducedMotion,
   resolveSupportingStrokeStyle,
 } from "../lib/mapVisionTokens";
-import { SEARCH_HINT_SR, SEARCH_PLACEHOLDER } from "../lib/siteNav";
+import {
+  SEARCH_HINT_SR,
+  SEARCH_PLACEHOLDER,
+  SKIP_TO_SEARCH_LABEL,
+} from "../lib/siteNav";
 import { isEsriBasemapKeyConfigured } from "../lib/esriBasemapKey.mjs";
 import {
   NO_DATA_HATCH_IMAGE,
@@ -6109,6 +6113,18 @@ export default function ScotlandMap() {
 
   return (
     <div className={shellClass}>
+      {/* SKIP-LINK-1: first Tab stop on the map, ahead of the map canvas. */}
+      <a
+        className="skip-link"
+        href="#place-query"
+        data-testid="skip-link"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("place-query")?.focus();
+        }}
+      >
+        {SKIP_TO_SEARCH_LABEL}
+      </a>
       <div
         className="map-stage"
         ref={mapStageRef}

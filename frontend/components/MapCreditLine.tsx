@@ -80,8 +80,15 @@ export default function MapCreditLine({
     return () => window.removeEventListener("keydown", onKey);
   }, [sheetOpen]);
 
+  // SKIP-LINK-1: return focus only after the sheet was open, never on mount
+  // (a mount-time focus here would skip the map's skip link on first Tab).
+  const sheetWasOpenRef = useRef(false);
   useEffect(() => {
-    if (sheetOpen) return;
+    if (sheetOpen) {
+      sheetWasOpenRef.current = true;
+      return;
+    }
+    if (!sheetWasOpenRef.current) return;
     if (document.activeElement === document.body) {
       buttonRef.current?.focus();
     }

@@ -40,3 +40,9 @@ export const METHODOLOGY_RESEARCH_BANNER_BODY =
   "Scot-LAND is experimental. Annual Ground Rent figures are not shown. They are not a bill or an official valuation.";
 
 export const METHODOLOGY_RESEARCH_BANNER_TEXT = `${RESEARCH_BANNER_LEAD} ${METHODOLOGY_RESEARCH_BANNER_BODY}`;
+
+/** SKIP-LINK-1: first focusable control on content pages (to the page content). */
+export const SKIP_TO_CONTENT_LABEL = "Skip to content";
+
+/** SKIP-LINK-1: first focusable control on the map (to the search input). */
+export const SKIP_TO_SEARCH_LABEL = "Skip to search";

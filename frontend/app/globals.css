@@ -16,7 +16,7 @@
   --hud-radius: 18px;
   /* Data-state quality tags (not catalog status, not market/proxy/shadow). */
   --quality-live: #0b6e4f;
-  --quality-derived: #0076d3;
+  --quality-derived: #0062b3;
   --quality-modelled: #8a5a00;
   --quality-placeholder: #5f656c;
   /* Confidence tags — Designer brief v3.1 */

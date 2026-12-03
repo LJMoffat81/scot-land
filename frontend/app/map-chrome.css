@@ -2274,3 +2274,46 @@ button.basemap-switcher[aria-pressed="true"] {
     pointer-events: none;
   }
 }
+
+/* —— UX-PICKS-2026-12-02 batch A —— */
+
+/* PLACE-CARD-SHARE-CLOSE-1: on the desktop place card, keep Share clear of
+   the round Close button (44px at right 0.7rem). Phones are unchanged. */
+@media (min-width: 900px) {
+  .map-panel-slot--place .place-card-council {
+    padding-right: 1.25rem;
+  }
+}
+
+/* SKIP-LINK-1: off screen until focused, then a visible 44px control. */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10000;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 6px;
+  background: var(--slrg-navy, #0b1e3a);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: underline;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 3px solid #ffdd00;
+  outline-offset: 2px;
+}
+
+.skip-link-target {
+  position: absolute;
+}
+
+.skip-link-target:focus {
+  outline: none;
+}

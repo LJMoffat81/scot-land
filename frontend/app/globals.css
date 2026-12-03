@@ -4399,3 +4399,26 @@ code {
   align-items: center;
   min-height: 44px;
 }
+
+/* —— UX-PICKS-2026-12-02 batch B —— */
+
+/* 404-WORDING-1: the way back is a 44px target. */
+.not-found-back {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* SEARCH-EMPTY-COPY-1: empty-submit line under the search box (status, not
+   in the suggestions listbox). Same box as .search-no-match, neutral tone. */
+.search-empty-submit {
+  margin: 0.25rem 0 0;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.85rem;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(11, 30, 58, 0.12);
+  color: var(--slrg-muted);
+}

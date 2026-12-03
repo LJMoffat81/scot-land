@@ -23,6 +23,7 @@ import {
   PLACE_CARD_NO_MATCH,
   PLACE_CARD_TRY_AGAIN_LABEL,
 } from "../../lib/placeCard";
+import { SEARCH_HINT_SR } from "../../lib/siteNav";
 
 registerOpenFreeMapFontStub();
 
@@ -738,10 +739,16 @@ for (const viewport of WIDTHS) {
       const shell = makeShell();
       await prepare(page, shell);
       await openMapReady(page);
+      // SEARCH-EMPTY-COPY-1: place search is on in this shell, so an empty
+      // submit shows the search hint on a status line, not POSTCODES_ONLY.
+      const empty = page.getByTestId("search-empty-submit");
       await submit(page, "");
-      await expect(page.getByText(POSTCODES_ONLY, { exact: true })).toBeVisible();
+      await expect(empty).toHaveText(SEARCH_HINT_SR);
+      await expect(empty).toHaveAttribute("role", "status");
+      await expect(page.getByText(POSTCODES_ONLY, { exact: true })).toHaveCount(0);
       await submit(page, "   ");
-      await expect(page.getByText(POSTCODES_ONLY, { exact: true })).toBeVisible();
+      await expect(empty).toHaveText(SEARCH_HINT_SR);
+      await expect(page.getByText(POSTCODES_ONLY, { exact: true })).toHaveCount(0);
       const input = page.locator("#place-query");
       await input.fill("E");
       await input.fill("EH");

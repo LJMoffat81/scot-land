@@ -689,6 +689,21 @@ _UX_BATCH_2026_11_30_FRONTEND_ALLOW = frozenset(
 )
 
 
+# UX-PICKS-2026-12-02 batch A — place card Share/Close, DERIVED tag contrast,
+# skip links, plus their e2e spec. Add-only allow-set (bookkeeping; PR body).
+_UX_PICKS_2026_12_02_A_FRONTEND_ALLOW = frozenset(
+    [
+        "frontend/app/globals.css",
+        "frontend/app/map-chrome.css",
+        "frontend/components/MapCreditLine.tsx",
+        "frontend/components/ScotlandMap.tsx",
+        "frontend/components/SiteNav.tsx",
+        "frontend/lib/siteNav.ts",
+        "frontend/e2e/ci/ux-picks-2026-12-02-a.spec.ts",
+    ]
+)
+
+
 def test_p6_no_forbidden_frontend_or_shallow():
     changed = _files_changed_vs_main()
     for rel in changed:
@@ -724,6 +739,7 @@ def test_p6_no_forbidden_frontend_or_shallow():
                 | _UX_BATCH_2026_11_20_FRONTEND_ALLOW
                 | _YET_WORDING_1_FRONTEND_ALLOW
                 | _UX_BATCH_2026_11_30_FRONTEND_ALLOW
+                | _UX_PICKS_2026_12_02_A_FRONTEND_ALLOW
             ):
                 pytest.fail(f"P6: frontend file changed: {rel}")
             continue

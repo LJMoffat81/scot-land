@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import {
   SITE_NAV_ITEMS,
+  SKIP_TO_CONTENT_LABEL,
   type SiteNavId,
 } from "@/lib/siteNav";
 
@@ -169,19 +170,32 @@ export default function SiteNav({
     );
   }
 
+  // SKIP-LINK-1: first Tab stop on content pages. The target sits right
+  // after the nav inside <main>, so the next Tab is the page content.
   return (
-    <nav
-      ref={navRef}
-      className={
-        open ? "site-nav site-nav-page site-nav-open" : "site-nav site-nav-page"
-      }
-      aria-label="Site"
-      data-testid="site-nav"
-      data-variant="page"
-      data-open={open ? "true" : "false"}
-    >
-      <SiteBrand />
-      {mobileMenu}
-    </nav>
+    <>
+      <a className="skip-link" href="#site-content" data-testid="skip-link">
+        {SKIP_TO_CONTENT_LABEL}
+      </a>
+      <nav
+        ref={navRef}
+        className={
+          open ? "site-nav site-nav-page site-nav-open" : "site-nav site-nav-page"
+        }
+        aria-label="Site"
+        data-testid="site-nav"
+        data-variant="page"
+        data-open={open ? "true" : "false"}
+      >
+        <SiteBrand />
+        {mobileMenu}
+      </nav>
+      <span
+        id="site-content"
+        className="skip-link-target"
+        tabIndex={-1}
+        data-testid="skip-link-target"
+      />
+    </>
   );
 }

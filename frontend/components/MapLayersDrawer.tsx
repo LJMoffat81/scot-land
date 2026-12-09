@@ -21,6 +21,7 @@ import {
   type MapDrawerLayer,
 } from "@/lib/mapLayerGroups";
 import { popDensityLegendProps } from "@/lib/popDensityLegend";
+import { DATA_ZONE_LEGEND_CUE } from "@/lib/mapColourRamps";
 import { PLACE_CARD_TRY_AGAIN_LABEL } from "@/lib/placeCard";
 import {
   LAYERS_FAIL_COPY,
@@ -976,6 +977,12 @@ function DrawerLayerRow({
               aria-live="polite"
             >
               {legend.zoomOutHint}
+            </p>
+          ) : null}
+          {/* DATA-ZONE-CUE-1: the Data Zone layer's own legend, only while it is drawn. */}
+          {layer.id === "data_zones" && !legend.zoomGated && !legend.zoomOut ? (
+            <p className="layer-meta" data-testid="data-zone-legend-cue">
+              {DATA_ZONE_LEGEND_CUE}
             </p>
           ) : null}
           {/* Class key stays visible while zoom-gated so toggles still show Vacant/Derelict etc. */}

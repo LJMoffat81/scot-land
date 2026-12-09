@@ -678,6 +678,21 @@ _YET_WORDING_1_FRONTEND_ALLOW = frozenset(
 )
 
 
+# UX-PICKS-2026-12-09 batch B — Data Zone legend cue, /why-land-value
+# value-source section and title, plus the stale title pin and the e2e spec.
+# Add-only allow-set (bookkeeping; PR body).
+_UX_PICKS_2026_12_09_B_FRONTEND_ALLOW = frozenset(
+    [
+        "frontend/app/why-land-value/page.tsx",
+        "frontend/components/MapLayersDrawer.tsx",
+        "frontend/lib/mapColourRamps.ts",
+        "frontend/lib/whyLandValueCopy.ts",
+        "frontend/e2e/ci/why-land-value.spec.ts",
+        "frontend/e2e/ci/ux-picks-2026-12-09-b.spec.ts",
+    ]
+)
+
+
 # UX-PICKS-2026-12-02 batch B — not-found page, empty search submit line, plus
 # its e2e spec and the named AGR-on pin. Add-only allow-set (bookkeeping; PR body).
 _UX_PICKS_2026_12_02_B_FRONTEND_ALLOW = frozenset(
@@ -736,6 +751,7 @@ def test_p6_no_forbidden_frontend_or_shallow():
         if rel.startswith("frontend/"):
             if rel not in (
                 _ARCH2B_R3A_FRONTEND_ALLOW
+                | _UX_PICKS_2026_12_09_B_FRONTEND_ALLOW
                 | _UX_PICKS_2026_12_02_B_FRONTEND_ALLOW
                 | _ARCH2B_R3B_FRONTEND_ALLOW
                 | _SRC_B_FRONTEND_ALLOW

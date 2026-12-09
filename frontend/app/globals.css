@@ -3268,6 +3268,15 @@ button.primary:disabled {
   right: 0.15rem;
 }
 
+/* LAYER-SWITCH-OFF-CONTRAST-1: off track outline 4.62:1 on white. */
+.layers-panel-switch-track:not(.on) {
+  box-shadow: inset 0 0 0 2px #6b7684;
+}
+
+.layers-panel-switch-track:not(.on)::after {
+  box-shadow: 0 0 0 1px #6b7684;
+}
+
 .layers-inline-legend {
   margin: 0.15rem 0 0.35rem 0.1rem;
   padding-left: 0.15rem;
@@ -3678,6 +3687,11 @@ button.linkish:disabled {
     color-mix(in srgb, var(--confidence-proxy) 8%, white) 3px,
     color-mix(in srgb, var(--confidence-proxy) 8%, white) 6px
   );
+}
+
+/* CONFIDENCE-CHIP-CONTRAST-1: text on both stripes >= 4.5:1. */
+.confidence-tag.tone-proxy {
+  color: var(--quality-modelled);
 }
 
 .confidence-tag.tone-shadow {

@@ -718,6 +718,18 @@ _UX_PICKS_2026_12_02_A_FRONTEND_ALLOW = frozenset(
 )
 
 
+# UX-PICKS-2026-12-09 batch A — skip-link ring, zoom focus ring, place card
+# focus ring, Layers switch off outline, Modelled chip text, plus their e2e
+# spec. Add-only allow-set (bookkeeping; PR body).
+_UX_PICKS_2026_12_09_A_FRONTEND_ALLOW = frozenset(
+    [
+        "frontend/app/globals.css",
+        "frontend/app/map-chrome.css",
+        "frontend/e2e/ci/ux-picks-2026-12-09-a.spec.ts",
+    ]
+)
+
+
 def test_p6_no_forbidden_frontend_or_shallow():
     changed = _files_changed_vs_main()
     for rel in changed:
@@ -755,6 +767,7 @@ def test_p6_no_forbidden_frontend_or_shallow():
                 | _YET_WORDING_1_FRONTEND_ALLOW
                 | _UX_BATCH_2026_11_30_FRONTEND_ALLOW
                 | _UX_PICKS_2026_12_02_A_FRONTEND_ALLOW
+                | _UX_PICKS_2026_12_09_A_FRONTEND_ALLOW
             ):
                 pytest.fail(f"P6: frontend file changed: {rel}")
             continue

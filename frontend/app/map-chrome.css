@@ -1673,6 +1673,28 @@ button.basemap-switcher[aria-pressed="true"] {
   box-shadow: 0 0 0 5px #0b1e3a;
 }
 
+/* FOCUS-RING-BUNDLE (b) ZOOM-FOCUS-CLIP-1: the zoom group keeps
+   overflow:hidden (it clips the buttons to its rounded pill), so draw the
+   same yellow + navy ring inside each button and round it to the pill.
+   :focus:focus-visible + the bottom-right scope outrank MapLibre's own
+   `.maplibregl-ctrl-group button:focus:focus-visible` / `:focus:first-child`.
+   Each 48px button sits in a 46px-wide group interior (its right 2px are
+   under the group's edge), so the yellow sits 2px to 5px in and the navy
+   band fills 0px to 7px: all 3px of yellow and the inner 2px navy band show
+   on every side. The ring follows the pill: round on the outer end only. */
+.map-cards-shell .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button:focus:focus-visible {
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 7px #0b1e3a;
+}
+
+.map-cards-shell .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button.maplibregl-ctrl-zoom-in:focus:focus-visible {
+  border-radius: var(--ctrl-radius, 24px) var(--ctrl-radius, 24px) 0 0;
+}
+
+.map-cards-shell .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button.maplibregl-ctrl-zoom-out:focus:focus-visible {
+  border-radius: 0 0 var(--ctrl-radius, 24px) var(--ctrl-radius, 24px);
+}
+
 .map-shortcuts-dialog {
   position: absolute;
   z-index: 20;
@@ -1803,6 +1825,28 @@ button.basemap-switcher[aria-pressed="true"] {
   outline: 2px solid #0b1e3a;
   outline-offset: -2px;
   box-shadow: inset 0 0 0 2px rgba(11, 30, 58, 0.35);
+}
+
+/* FOCUS-RING-BUNDLE (c) CARD-FOCUS-CORNERS-1: the place card inside this
+   wrapper is position:relative, z-index 14, white, so it paints over the
+   wrapper's inset ring; only the four square corners showed (the "ticks").
+   1. Round the wrapper with the card (18px desktop, 16px top corners on the
+      phone sheet) so no tick shows. `border-radius: inherit` alone resolves
+      to 0px: the parent .map-panel-slot-scroll has no radius.
+   2. Draw the same 2px navy ring on the card itself, inside its own corners. */
+.map-panel-slot--place .map-panel-slot-focus {
+  border-radius: var(--hud-radius, 18px);
+}
+
+.map-panel-slot--place .map-panel-slot-focus:focus-visible > .place-card {
+  outline: 2px solid #0b1e3a;
+  outline-offset: -2px;
+}
+
+@media (max-width: 900px) {
+  .map-panel-slot--place .map-panel-slot-focus {
+    border-radius: 16px 16px 0 0;
+  }
 }
 
 .map-panel-slot .layers-panel {
@@ -2307,7 +2351,13 @@ button.basemap-switcher[aria-pressed="true"] {
 .skip-link:focus {
   transform: none;
   outline: 3px solid #ffdd00;
-  outline-offset: 2px;
+  outline-offset: 0;
+  /* FOCUS-RING-BUNDLE (a): navy band then white halo so the ring reads on
+     light pages (navy) and on dark map areas (white). 7px out, inside the
+     0.5rem inset, so the outer edge is never clipped. */
+  box-shadow:
+    0 0 0 5px #0b1e3a,
+    0 0 0 7px #fff;
 }
 
 .skip-link-target {

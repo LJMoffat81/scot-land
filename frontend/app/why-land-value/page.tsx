@@ -3,13 +3,20 @@ import ContentPageFooter from "@/components/ContentPageFooter";
 import ResearchBanner from "@/components/ResearchBanner";
 import SiteNav from "@/components/SiteNav";
 import { OG_IMAGES } from "@/lib/socialMeta";
+import {
+  VALUE_SOURCE_HEADING,
+  VALUE_SOURCE_LINK_HREF,
+  VALUE_SOURCE_LINK_LABEL,
+  VALUE_SOURCE_PARAGRAPHS,
+  WHY_LAND_VALUE_TITLE,
+} from "@/lib/whyLandValueCopy";
 
 export const metadata: Metadata = {
-  title: "Why land value?",
+  title: WHY_LAND_VALUE_TITLE,
   description:
     "Why a charge on the yearly rental value of land is different from taxes on work and spending. This page explains an idea.",
   openGraph: {
-    title: "Why land value?",
+    title: WHY_LAND_VALUE_TITLE,
     description:
       "Why a charge on the yearly rental value of land is different from taxes on work and spending. This page explains an idea.",
     images: [...OG_IMAGES],
@@ -41,6 +48,15 @@ export default function WhyLandValuePage() {
             Land is worth more near jobs, transport, schools and shops. That
             value is created by the whole community and by public spending, not
             by the person who owns the land.
+          </p>
+        </section>
+        <section data-testid="value-source-explainer">
+          <h2>{VALUE_SOURCE_HEADING}</h2>
+          {VALUE_SOURCE_PARAGRAPHS.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          <p>
+            <a href={VALUE_SOURCE_LINK_HREF}>{VALUE_SOURCE_LINK_LABEL}</a>
           </p>
         </section>
         <section>

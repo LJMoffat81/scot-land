@@ -77,7 +77,7 @@ async function assertNoOverflow(page: Page) {
 }
 
 async function assertStoryCopy(page: Page) {
-  await expect(page).toHaveTitle("Why land value?");
+  await expect(page).toHaveTitle("Why land value? | Scot-LAND");
   await expect(
     page.getByRole("heading", { name: "Why land value?", exact: true }),
   ).toBeVisible();

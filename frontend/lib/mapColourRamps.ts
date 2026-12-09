@@ -39,6 +39,10 @@ export const POP_DENSITY_RANGE_LEGEND_TITLE = "People per km²";
 export const POP_DENSITY_LEGEND_BLURB =
   "Busier places tend to have a higher Annual Ground Rent.";
 
+/** DATA-ZONE-CUE-1 locked line under the legend title (only while colours are drawn). */
+export const DATA_ZONE_LEGEND_CUE =
+  "Each colour is for a whole Data Zone, not a single plot.";
+
 /** Source / licence line under density bands (SW-022). */
 export const POP_DENSITY_LEGEND_SOURCE =
   "Source: National Records of Scotland mid-year estimates, Open Government Licence v3.0";

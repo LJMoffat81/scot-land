@@ -6,6 +6,7 @@
  */
 
 import { DZ2022_EXTRACTION_YEAR } from "./dz2022ExtractionYear.mjs";
+import { DATA_ZONES_SOURCE_CAPTION } from "./dzPopulationCredit.mjs";
 import { RENT_GROUP_NAME } from "./rentGroupNames.mjs";
 import { LAND_WORTH_CIVIDIS } from "./landWorthCividis.mjs";
 
@@ -498,7 +499,7 @@ export const MAP_LAYER_REGISTRY: readonly MapLayerRegistryEntry[] = [
     label: "Local areas (data zones)",
     minzoom: 0,
     maxzoom: 20,
-    sourceCaption: `Scottish Government · ${DZ2022_EXTRACTION_YEAR}`,
+    sourceCaption: DATA_ZONES_SOURCE_CAPTION,
     classes: DZ2022_DENSITY_CLASSES,
     defaultOn: true,
     paintLayerIds: ["data-zones-line"],

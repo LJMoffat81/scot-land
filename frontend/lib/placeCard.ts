@@ -71,7 +71,7 @@ export const PLACE_CARD_FACT_LINE =
 export const PLACE_CARD_PARTS_NOTE =
   "These are worked out differently, so we don't add them up.";
 
-export const PLACE_CARD_HOW_WE_WORK_LABEL = "How we work this out →";
+export const PLACE_CARD_HOW_WE_WORK_LABEL = "How we work this out";
 
 export const PLACE_CARD_EXPERIMENTAL_FOOTER =
   "Experimental estimate, not an official valuation. It is not a bill, and it does not change what you pay.";
@@ -154,7 +154,7 @@ export const PLACE_CARD_NAME_NOT_LOADED = "name not loaded yet";
 /** MAP-VISION-1b W-1b-2 — Place Card share button labels (verbatim). */
 export const PLACE_CARD_SHARE_LABEL = "Share";
 export const PLACE_CARD_SHARE_COPIED_LABEL = "Copied";
-export const PLACE_CARD_SHARE_ARIA_LABEL = "Copy link to this place";
+export const PLACE_CARD_SHARE_ARIA_LABEL = "Share: copy a link to this place";
 export const PLACE_CARD_SHARE_COPIED_ARIA_LABEL = "Link copied";
 
 /** FP1 class → visitor chip (never "market price"). */

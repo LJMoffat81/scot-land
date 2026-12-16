@@ -279,7 +279,7 @@ for (const viewport of [
       await expect(panel.locator("[data-testid^='layers-aim-']")).toHaveCount(0);
       await expect(
         page.getByTestId("map-layers-roadmap-link").getByRole("link", {
-          name: "What's coming next →",
+          name: "What's coming next",
           exact: true,
         }),
       ).toHaveCount(1);

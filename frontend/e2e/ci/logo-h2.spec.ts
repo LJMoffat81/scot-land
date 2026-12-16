@@ -227,13 +227,13 @@ test.describe("LOGO-H2 static assets", () => {
 test.describe("LOGO-H2 desktop chrome", () => {
   test.use({ viewport: { width: 1100, height: 800 } });
 
-  test("content brand aria-label, tagline once, og/twitter images", async ({
+  test("content brand accessible name, tagline once, og/twitter images", async ({
     page,
   }) => {
     await page.goto("/about");
 
     const brand = page.getByTestId("site-nav-brand");
-    await expect(brand).toHaveAttribute("aria-label", "Scot-LAND home");
+    await expect(brand).toHaveAccessibleName("Scot-LAND Land value we all create (home page)");
 
     const taglines = page.locator(".site-nav-tagline");
     await expect(taglines).toHaveCount(1);
@@ -282,11 +282,11 @@ test.describe("LOGO-H2 desktop chrome", () => {
     ).toBeVisible();
   });
 
-  test("map HUD brand aria-label is Scot-LAND home", async ({ page }) => {
+  test("map HUD brand accessible name is the locked name", async ({ page }) => {
     await page.goto("/");
     await page.locator(".maplibregl-canvas").waitFor();
     const hudBrand = page.getByTestId("site-nav-brand");
-    await expect(hudBrand).toHaveAttribute("aria-label", "Scot-LAND home");
+    await expect(hudBrand).toHaveAccessibleName("Scot-LAND Land value we all create (home page)");
     await expect(hudBrand.locator(".site-nav-wordmark")).toBeVisible();
     await expect(hudBrand.locator(".site-nav-tagline")).toBeVisible();
   });
@@ -302,7 +302,7 @@ test.describe("LOGO-H2 mobile (390×844)", () => {
 
     const brand = page.getByTestId("site-nav-brand");
     await expect(brand).toBeVisible();
-    await expect(brand).toHaveAttribute("aria-label", "Scot-LAND home");
+    await expect(brand).toHaveAccessibleName("Scot-LAND Land value we all create (home page)");
     await expect(brand.locator(".site-nav-wordmark")).toBeHidden();
     await expect(brand.locator(".site-nav-tagline")).toBeHidden();
 
@@ -328,7 +328,7 @@ test.describe("LOGO-H2 mobile (390×844)", () => {
     await page.goto("/");
     await page.locator(".maplibregl-canvas").waitFor();
     const hudLink = page.getByTestId("site-nav-brand");
-    await expect(hudLink).toHaveAttribute("aria-label", "Scot-LAND home");
+    await expect(hudLink).toHaveAccessibleName("Scot-LAND Land value we all create (home page)");
     const box = await hudLink.boundingBox();
     expect(box, "hud brand bounding box").not.toBeNull();
     expect(box!.width).toBeGreaterThanOrEqual(44);

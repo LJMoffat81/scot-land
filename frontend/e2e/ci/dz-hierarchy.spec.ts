@@ -15,7 +15,7 @@ const IZ_NAME = "Old Town, Princes Street and Leith Street";
 const IZ_CODE = "S02002727";
 const COUNCIL = "City of Edinburgh";
 const DZ2011_CODE = "S01008677";
-const HOW_LINK = "How we work this out →";
+const HOW_LINK = "How we work this out";
 
 const HEALTH_OK = {
   status: "ok",

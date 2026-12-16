@@ -19,7 +19,7 @@ const TYPICAL_HOME =
 const AGR = "Annual Ground Rent";
 const HOW_HOMES =
   "This covers land under homes only. Shops, offices and industrial land aren't included yet.";
-const HOW_LINK = "How we work this out →";
+const HOW_LINK = "How we work this out";
 const FACT =
   "Land is worth more near jobs, transport, schools and shops. That value comes from the area, not the house.";
 

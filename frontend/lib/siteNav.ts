@@ -10,6 +10,16 @@ export const SITE_NAV_ITEMS = [
 
 export type SiteNavId = (typeof SITE_NAV_ITEMS)[number]["id"];
 
+/**
+ * LABEL-IN-NAME-1: the brand link is named by its visible text plus a hidden
+ * suffix, so the name contains what sighted users see (WCAG 2.5.3).
+ */
+export const BRAND_WORDMARK = "Scot-LAND";
+export const BRAND_TAGLINE = "Land value we all create";
+export const BRAND_HIDDEN_SUFFIX = "(home page)";
+export const BRAND_ACCESSIBLE_NAME =
+  "Scot-LAND Land value we all create (home page)";
+
 /** Exact research-estimate banner (once per page). */
 export const RESEARCH_BANNER_LEAD = "Research estimate.";
 

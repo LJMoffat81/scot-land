@@ -3,6 +3,11 @@
  */
 
 import { dzAttributionText } from "./dzAttribution";
+import {
+  DATA_ZONES_SHORT_SOURCE_NAME,
+  DZ_POPULATION_CREDIT,
+  DZ_POPULATION_PIECE_ID,
+} from "./dzPopulationCredit.mjs";
 import { inspireRosOsAttribution } from "./inspireAttribution";
 import { layersAdd2Credit } from "./layersAdd2Credits";
 import { getMapLayer } from "./mapLayerRegistry";
@@ -116,6 +121,8 @@ export function buildMapAttributionPieces(
       id: "data_zones",
       text: resolveTileCredit("dz2022", dzAttributionText(), tileCredits),
     });
+    // DZ-DENSITY-CREDIT-1: the layer is coloured by NRS population (OGL credit).
+    pieces.push({ id: DZ_POPULATION_PIECE_ID, text: DZ_POPULATION_CREDIT });
   }
   if (on.has("builtup_mask")) {
     pieces.push({ id: "builtup_mask", text: BUILTUP_CREDIT_TEXT });
@@ -188,7 +195,10 @@ export function shortLayerSourceName(
     case "scotland-extent":
       return "Scotland outline: UKHO / OS";
     case "data_zones":
-      return "Data zones: Scottish Government";
+      return DATA_ZONES_SHORT_SOURCE_NAME;
+    case DZ_POPULATION_PIECE_ID:
+      // Named in the data_zones short name; the full credit is sheet-only.
+      return null;
     case "builtup_mask":
       return "Built-up areas: NRS";
     case "vdl":

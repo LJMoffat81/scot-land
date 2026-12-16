@@ -3,6 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 import {
+  BRAND_HIDDEN_SUFFIX,
+  BRAND_TAGLINE,
+  BRAND_WORDMARK,
   SITE_NAV_ITEMS,
   SKIP_TO_CONTENT_LABEL,
   type SiteNavId,
@@ -23,17 +26,17 @@ const MOBILE_MAX = 600;
 /** Shared header lockup: mark plus wordmark. One component, one CSS source. */
 export function SiteBrand() {
   return (
-    <a
-      className="site-nav-brand"
-      href="/"
-      aria-label="Scot-LAND home"
-      data-testid="site-nav-brand"
-    >
+    <a className="site-nav-brand" href="/" data-testid="site-nav-brand">
       <img src="/logo-mark-h3.png" alt="" width={40} height={40} />
       <span className="site-nav-brand-text">
-        <span className="site-nav-wordmark">Scot-LAND</span>
-        <span className="site-nav-tagline">Land value we all create</span>
+        <span className="site-nav-wordmark">{BRAND_WORDMARK}</span>{" "}
+        <span className="site-nav-tagline">{BRAND_TAGLINE}</span>
       </span>
+      {/* Phones hide the lockup text (MAP-BRAND-1); keep it in the name. */}
+      <span className="sr-only site-nav-brand-phone-name">
+        {`${BRAND_WORDMARK} ${BRAND_TAGLINE}`}
+      </span>
+      <span className="sr-only"> {BRAND_HIDDEN_SUFFIX}</span>
     </a>
   );
 }

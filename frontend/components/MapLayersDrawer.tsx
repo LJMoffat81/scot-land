@@ -576,10 +576,10 @@ export default function MapLayersDrawer({
 
       <div className="layers-panel-footer">
         <p className="layer-meta" data-testid="map-layers-roadmap-link">
-          <a href="/roadmap#map-layers">{"What's coming next →"}</a>
+          <a href="/roadmap#map-layers">{"What's coming next"}</a>
         </p>
         <p className="layer-meta" data-testid="map-layers-sources-licences">
-          <a href="/data#licences">Sources and licences →</a>
+          <a href="/data#licences">Sources and licences</a>
         </p>
       </div>
     </div>

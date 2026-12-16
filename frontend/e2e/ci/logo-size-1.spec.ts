@@ -12,7 +12,7 @@ registerOpenFreeMapFontStub();
  */
 
 const MARK = "/logo-mark-h3.png";
-const HOME_LABEL = "Scot-LAND home";
+const HOME_LABEL = "Scot-LAND Land value we all create (home page)";
 
 const HEALTH_OK = {
   status: "ok",
@@ -103,7 +103,7 @@ for (const viewport of [
       const mapLogo = mapLink.locator("img");
       await expect(mapLink).toBeVisible();
       await expect(mapLogo).toBeVisible();
-      await expect(mapLink).toHaveAttribute("aria-label", HOME_LABEL);
+      await expect(mapLink).toHaveAccessibleName(HOME_LABEL);
       await expect(mapLogo).toHaveAttribute("src", MARK);
       const mapBox = await mapLogo.boundingBox();
       const tapBox = await mapLink.boundingBox();

@@ -2144,11 +2144,29 @@ input {
   color: var(--slrg-text);
 }
 
+/* LABEL-IN-NAME-1: name text for phones only (the visible lockup names it above 480px). */
+.site-nav-brand-phone-name {
+  display: none;
+}
+
 @media (max-width: 480px) {
   /* MAP-BRAND-1: mark only. The mark keeps a ≥44px tap target. */
   .site-nav-brand .site-nav-wordmark,
   .site-nav-brand .site-nav-tagline {
     display: none;
+  }
+
+  .site-nav-brand .site-nav-brand-phone-name {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 }
 

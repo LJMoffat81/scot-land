@@ -45,7 +45,7 @@ for (const width of WIDTHS) {
       await page.goto("/about");
       const aboutBrand = page.getByTestId("site-nav-brand");
       await expect(aboutBrand).toBeVisible();
-      await expect(aboutBrand).toHaveAttribute("aria-label", "Scot-LAND home");
+      await expect(aboutBrand).toHaveAccessibleName("Scot-LAND Land value we all create (home page)");
       if (width <= 480) {
         await expect(aboutBrand.locator(".site-nav-wordmark")).toBeHidden();
       } else {

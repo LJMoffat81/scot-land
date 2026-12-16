@@ -1949,17 +1949,21 @@ button.basemap-switcher[aria-pressed="true"] {
   }
 }
 
-/* Desktop: the disclaimer stays in the visible card. The fold scrolls. */
+/* Desktop (VD-1216-1): when the card is taller than the panel at laptop
+   heights, the panel scroll area scrolls (wheel and keyboard). The card and
+   its body never clip, so the last row and the link stay reachable. */
 @media (min-width: 900px) {
   .map-panel-slot--place .map-panel-slot-scroll {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 0;
   }
 
   .map-panel-slot--place .map-panel-slot-focus {
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: 0 0 auto;
+    min-height: 100%;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1970,18 +1974,18 @@ button.basemap-switcher[aria-pressed="true"] {
     min-height: 0;
     display: flex !important;
     flex-direction: column;
-    overflow: hidden !important;
+    overflow: visible !important;
     height: auto !important;
-    max-height: 100% !important;
+    max-height: none !important;
   }
 
   .map-panel-slot.map-panel-slot--place .place-card .place-card-body {
     flex: 1 1 auto !important;
     min-height: 0 !important;
-    max-height: 100% !important;
+    max-height: none !important;
     display: flex !important;
     flex-direction: column;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
 
   .map-panel-slot--place .place-card-parts {

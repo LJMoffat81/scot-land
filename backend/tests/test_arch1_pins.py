@@ -745,6 +745,32 @@ _UX_PICKS_2026_12_09_A_FRONTEND_ALLOW = frozenset(
 )
 
 
+# UX-PICKS-2026-12-16 batch A: data zones population credit, desktop place
+# card scroll, brand and Share names, arrow-free map links, plus the stale
+# pins and the e2e spec. Add-only allow-set (bookkeeping; PR body).
+_UX_PICKS_2026_12_16_A_FRONTEND_ALLOW = frozenset(
+    [
+        "frontend/app/globals.css",
+        "frontend/app/map-chrome.css",
+        "frontend/components/MapLayersDrawer.tsx",
+        "frontend/components/SiteNav.tsx",
+        "frontend/e2e/ci/card-clarity-31oct-1b.spec.ts",
+        "frontend/e2e/ci/dz-hierarchy.spec.ts",
+        "frontend/e2e/ci/layers-nav-1.spec.ts",
+        "frontend/e2e/ci/logo-h2.spec.ts",
+        "frontend/e2e/ci/logo-size-1.spec.ts",
+        "frontend/e2e/ci/map-brand-1.spec.ts",
+        "frontend/e2e/ci/ux-picks-2026-12-16-a.spec.ts",
+        "frontend/e2e/ci/ux10-1-place-card.spec.ts",
+        "frontend/lib/dzPopulationCredit.mjs",
+        "frontend/lib/mapAttributionLine.ts",
+        "frontend/lib/mapLayerRegistry.ts",
+        "frontend/lib/placeCard.ts",
+        "frontend/lib/siteNav.ts",
+    ]
+)
+
+
 def test_p6_no_forbidden_frontend_or_shallow():
     changed = _files_changed_vs_main()
     for rel in changed:
@@ -784,6 +810,7 @@ def test_p6_no_forbidden_frontend_or_shallow():
                 | _UX_BATCH_2026_11_30_FRONTEND_ALLOW
                 | _UX_PICKS_2026_12_02_A_FRONTEND_ALLOW
                 | _UX_PICKS_2026_12_09_A_FRONTEND_ALLOW
+                | _UX_PICKS_2026_12_16_A_FRONTEND_ALLOW
             ):
                 pytest.fail(f"P6: frontend file changed: {rel}")
             continue

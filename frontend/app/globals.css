@@ -650,7 +650,9 @@ input {
     max-height: none;
     overflow: visible;
     box-shadow: var(--hud-shadow);
-    border-radius: 12px;
+    /* CARD-SEA-STUB-RADIUS-1: same corners as the sheet focus wrapper
+       (16px 16px 0 0), so its focus ring shows no square ticks. */
+    border-radius: 16px 16px 0 0;
   }
 
   .hud-place .place-card-experimental-footer-sticky,
@@ -3293,6 +3295,35 @@ button.primary:disabled {
 
 .layers-panel-switch-track:not(.on)::after {
   box-shadow: 0 0 0 1px #6b7684;
+}
+
+/* VD-1216-2: forced colours (Windows contrast themes) drop backgrounds and
+   shadows, so the track and thumb vanished. Draw both with system colours;
+   on = Highlight track with a HighlightText thumb on the right. */
+@media (forced-colors: active) {
+  .layers-panel-switch-track,
+  .layers-panel-switch-track:not(.on) {
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: none;
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+
+  .layers-panel-switch-track::after,
+  .layers-panel-switch-track:not(.on)::after {
+    background: CanvasText;
+    box-shadow: none;
+  }
+
+  .layers-panel-switch-track.on {
+    background: Highlight;
+    outline-color: Highlight;
+  }
+
+  .layers-panel-switch-track.on::after {
+    background: HighlightText;
+  }
 }
 
 .layers-inline-legend {

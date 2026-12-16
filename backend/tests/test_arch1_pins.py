@@ -771,6 +771,17 @@ _UX_PICKS_2026_12_16_A_FRONTEND_ALLOW = frozenset(
 )
 
 
+# UX-PICKS-2026-12-16 batch B: Layers switches in forced colours and the
+# sea card phone corners, plus their e2e spec. Add-only allow-set
+# (bookkeeping; PR body).
+_UX_PICKS_2026_12_16_B_FRONTEND_ALLOW = frozenset(
+    [
+        "frontend/app/globals.css",
+        "frontend/e2e/ci/ux-picks-2026-12-16-b.spec.ts",
+    ]
+)
+
+
 def test_p6_no_forbidden_frontend_or_shallow():
     changed = _files_changed_vs_main()
     for rel in changed:
@@ -811,6 +822,7 @@ def test_p6_no_forbidden_frontend_or_shallow():
                 | _UX_PICKS_2026_12_02_A_FRONTEND_ALLOW
                 | _UX_PICKS_2026_12_09_A_FRONTEND_ALLOW
                 | _UX_PICKS_2026_12_16_A_FRONTEND_ALLOW
+                | _UX_PICKS_2026_12_16_B_FRONTEND_ALLOW
             ):
                 pytest.fail(f"P6: frontend file changed: {rel}")
             continue

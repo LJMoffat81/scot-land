@@ -70,9 +70,8 @@ export default function WhyLandValuePage() {
         <section>
           <h2>See it for yourself</h2>
           <p>
-            Our <a href="/">map</a> shows early estimates for each Data Zone in
-            Scotland, and our <a href="/roadmap">roadmap</a> shows what comes
-            next.
+            Our <a href="/">map</a> shows each Data Zone in Scotland, and
+            our <a href="/roadmap">roadmap</a> shows what comes next.
           </p>
         </section>
       </div>

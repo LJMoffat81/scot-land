@@ -27,7 +27,7 @@ export default function MethodologyContent() {
         created by the community around it and by nature, not by the owner.
       </p>
       <p>
-        We show figures for Data Zones for now. Our aim is to value each piece
+        We work at Data Zone level for now. Our aim is to value each piece
         of land by the square metre, year by year, built up step by step from
         accurate public data.
       </p>

@@ -782,6 +782,20 @@ _UX_PICKS_2026_12_16_B_FRONTEND_ALLOW = frozenset(
 )
 
 
+# UX-PICKS-2026-12-23: three wording fixes (/why-land-value, /methodology,
+# /about), the Retry button target height and the sea card action alignment,
+# plus their e2e spec. Add-only allow-set (bookkeeping; PR body).
+_UX_PICKS_2026_12_23_FRONTEND_ALLOW = frozenset(
+    [
+        "frontend/app/globals.css",
+        "frontend/app/why-land-value/page.tsx",
+        "frontend/components/MethodologyContent.tsx",
+        "frontend/components/MissionContent.tsx",
+        "frontend/e2e/ci/ux-picks-2026-12-23.spec.ts",
+    ]
+)
+
+
 def test_p6_no_forbidden_frontend_or_shallow():
     changed = _files_changed_vs_main()
     for rel in changed:
@@ -823,6 +837,7 @@ def test_p6_no_forbidden_frontend_or_shallow():
                 | _UX_PICKS_2026_12_09_A_FRONTEND_ALLOW
                 | _UX_PICKS_2026_12_16_A_FRONTEND_ALLOW
                 | _UX_PICKS_2026_12_16_B_FRONTEND_ALLOW
+                | _UX_PICKS_2026_12_23_FRONTEND_ALLOW
             ):
                 pytest.fail(f"P6: frontend file changed: {rel}")
             continue

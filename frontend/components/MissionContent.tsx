@@ -25,7 +25,7 @@ export default function MissionContent() {
       <p>
         Scot-LAND is a free, open map of Scotland&apos;s land, built around
         Annual Ground Rent, the yearly rental value of the land itself. For
-        now it shows Data Zones, small areas of a few hundred homes. Our aim
+        now it shows Data Zones, small areas usually home to 500–1,000 people. Our aim
         is to value each piece of land, step by step, from accurate public
         data. It shows where that value comes from: homes and businesses, farms, wind,
         water, fish farms, forests and peat. Anyone can use it: the public,

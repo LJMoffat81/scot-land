@@ -71,6 +71,9 @@ test.describe("M6 carbon and land", () => {
       .evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")));
     expect(ids).toEqual([
       "map-view-finding",
+      // CARBON-VIEW-COLOURS-1: colour sentence and population credit follow the finding.
+      "map-view-carbon-colours",
+      "map-view-carbon-population-credit",
       "map-view-question",
       "map-view-takeaway",
       "map-view-gaps",

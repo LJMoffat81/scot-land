@@ -87,6 +87,15 @@ export const IDLE_LAND_SOURCE_LINE =
 export const CARBON_LAND_SOURCE_LINE =
   "NatureScot, Carbon and Peatland 2016 (published June 2016); OS Boundary-Line, 2026";
 
+/**
+ * CARBON-VIEW-COLOURS-1 (UX picks 30 Dec 2026): the Carbon and land view shades
+ * council areas by population density, so say so right after the finding.
+ */
+export const CARBON_LAND_COLOURS_LINE =
+  "Where council areas are shaded blue, the colours show the number of people per square kilometre in each council area.";
+export const CARBON_LAND_POPULATION_CREDIT =
+  "Population: National Records of Scotland mid-year estimates, Open Government Licence v3.0.";
+
 export const MAP_VIEW_PRESETS: readonly MapViewPreset[] = [
   {
     id: "access-to-services",
@@ -144,7 +153,7 @@ export const MAP_VIEW_PRESETS: readonly MapViewPreset[] = [
     surface: "councils",
     overlays: [],
     finding:
-      "An official map shows where carbon-rich soils, deep peat and priority peatland habitat are likely to occur.",
+      "This view does not map carbon-rich soils, deep peat or priority peatland habitat.",
     sourceLine: CARBON_LAND_SOURCE_LINE,
     doesNotShow: "named owners, a carbon price, or a map of legal title.",
     question: "Q6",

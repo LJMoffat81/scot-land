@@ -49,6 +49,8 @@ import {
 import {
   ALL_LAYERS_HEADING,
   availableViews,
+  CARBON_LAND_COLOURS_LINE,
+  CARBON_LAND_POPULATION_CREDIT,
   VIEW_CLOSE_LABEL,
   VIEW_DOES_NOT_SHOW_PREFIX,
   VIEW_ESTIMATE_BADGE,
@@ -697,6 +699,16 @@ function ViewDetail({
       <p className="map-view-finding" data-testid="map-view-finding">
         {view.finding}
       </p>
+      {view.id === "carbon-and-land" ? (
+        <>
+          <p className="map-view-finding" data-testid="map-view-carbon-colours">
+            {CARBON_LAND_COLOURS_LINE}
+          </p>
+          <p className="layer-meta" data-testid="map-view-carbon-population-credit">
+            {CARBON_LAND_POPULATION_CREDIT}
+          </p>
+        </>
+      ) : null}
       {viewExplainerRows(view).map((row) => {
         if (row.kind === "question") {
           return (

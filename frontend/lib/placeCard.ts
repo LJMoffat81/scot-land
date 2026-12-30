@@ -284,6 +284,11 @@ export type PlaceHolder = {
 
 export type PlaceCardPayload = {
   contract: "place_card_v1" | string;
+  /**
+   * CARD-LOADING-FALSE-SEA-1 — true only on the placeholder PlaceCardStub builds
+   * before GET /platform/place answers (or after it fails). Never set by the API.
+   */
+  placeholder?: boolean;
   lat: number;
   lng: number;
   place_label?: string | null;

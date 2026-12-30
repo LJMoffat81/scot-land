@@ -543,6 +543,8 @@ export function PlaceCard({
   const seaMiss = Boolean(
     noMatch === false &&
       card &&
+      // CARD-LOADING-FALSE-SEA-1: the stub placeholder is not a sea answer.
+      card.placeholder !== true &&
       (card.card_state === "sea" || isPlaceCardSeaMiss(card.data_zone)),
   );
   const isNoMatch = Boolean(noMatch || card?.card_state === "no_match");
@@ -691,7 +693,7 @@ export function PlaceCard({
           className="place-card-body place-card-state"
           data-testid="place-card-error"
         >
-          {card && !seaMiss ? (
+          {card && !seaMiss && card.placeholder !== true ? (
             <h2
               className="place-card-title"
               id={titleId}

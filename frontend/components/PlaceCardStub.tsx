@@ -111,6 +111,9 @@ export default function PlaceCardStub({
     place.card ??
     ({
       contract: "place_card_v1",
+      // CARD-LOADING-FALSE-SEA-1: locally built placeholder, not a lookup
+      // response. Its data_zone "miss" must not read as "Out at sea".
+      placeholder: true,
       lat: place.lat,
       lng: place.lng,
       place_label: place.label ?? place.dataZoneName ?? null,

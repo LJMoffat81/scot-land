@@ -2371,3 +2371,29 @@ button.basemap-switcher[aria-pressed="true"] {
 .skip-link-target:focus {
   outline: none;
 }
+
+/* VD-1230-1 (UX picks 30 Dec 2026): desktop map tagline gets a white backing
+   so it reads over the sea. Padding is cancelled by equal negative margins,
+   so the tagline, logo and search boxes do not move. */
+@media (min-width: 901px) {
+  .hud-top .hud-brand .site-nav-brand {
+    box-sizing: content-box;
+    background: #fff;
+    border-radius: 12px;
+    padding: 2px 6px 2px 4px;
+    margin: -2px -2px -2px -4px;
+    box-shadow: var(--hud-shadow);
+  }
+}
+
+/* VD-1230-2 (UX picks 30 Dec 2026): below 900px, with the place card half
+   open, the notice column stops short of the right-hand control column so it
+   no longer covers the 2D/3D button. */
+@media (max-width: 899px) {
+  .app-shell.panel-open:has(.map-panel-slot--half) .map-notices {
+    left: 1rem;
+    right: calc(48px + 1rem);
+    transform: none;
+    width: auto;
+  }
+}

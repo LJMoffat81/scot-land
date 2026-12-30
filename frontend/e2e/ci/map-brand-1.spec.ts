@@ -77,9 +77,16 @@ for (const width of WIDTHS) {
           background: style.backgroundColor,
         };
       });
-      expect(frame.radius).toBe("0px");
-      expect(frame.shadow).toBe("none");
-      expect(frame.background).toBe("rgba(0, 0, 0, 0)");
+      if (width >= 901) {
+        // VD-1230-1 (UX picks 30 Dec 2026): desktop map brand has the white tagline backing.
+        expect(frame.radius).toBe("12px");
+        expect(frame.shadow).toBe("rgba(11, 30, 58, 0.14) 0px 10px 40px 0px");
+        expect(frame.background).toBe("rgb(255, 255, 255)");
+      } else {
+        expect(frame.radius).toBe("0px");
+        expect(frame.shadow).toBe("none");
+        expect(frame.background).toBe("rgba(0, 0, 0, 0)");
+      }
 
       const search = page.locator(".hud-search");
       const layers = page.getByTestId("hud-layers-btn");

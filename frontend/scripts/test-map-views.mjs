@@ -121,7 +121,7 @@ t("T1", () => {
         surface: "councils",
         overlays: [],
         finding:
-          "An official map shows where carbon-rich soils, deep peat and priority peatland habitat are likely to occur.",
+          "This view does not map carbon-rich soils, deep peat or priority peatland habitat.",
         sourceLine:
           "NatureScot, Carbon and Peatland 2016 (published June 2016); OS Boundary-Line, 2026",
         doesNotShow: "named owners, a carbon price, or a map of legal title.",
@@ -665,7 +665,7 @@ t("T19", () => {
   assert.deepEqual(view.overlays, []);
   assert.equal(
     view.finding,
-    "An official map shows where carbon-rich soils, deep peat and priority peatland habitat are likely to occur.",
+    "This view does not map carbon-rich soils, deep peat or priority peatland habitat.",
   );
   assert.equal(view.sourceLine, views.CARBON_LAND_SOURCE_LINE);
   assert.equal(view.doesNotShow, "named owners, a carbon price, or a map of legal title.");

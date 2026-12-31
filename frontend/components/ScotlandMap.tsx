@@ -796,6 +796,45 @@ function cardFailureFrom(err: ApiError): LookupFailure | null {
   return _exhaustive;
 }
 
+/**
+ * SEARCH-OUTSIDE-POSTCODE-1 (UX picks 30 Dec 2026): inline status under search
+ * for postcode lookups that end without a place. Locked strings.
+ */
+export const SEARCH_POSTCODE_OUTSIDE_SCOTLAND =
+  "This postcode is outside Scotland. Try a Scottish postcode or tap the map.";
+export const SEARCH_POSTCODE_NOT_FOUND =
+  "We couldn't find that postcode. Check it and try again, or tap the map.";
+
+/**
+ * Map a postcode lookup 4xx to the inline status, or null when it is not a
+ * postcode answer (the existing handling then runs unchanged).
+ * - /geocode/postcode 422 "<pc> is outside Scotland. …" (outside_scotland)
+ * - /postcode/{pc} 400 "Postcode resolves outside Scotland."
+ * - /geocode/postcode 404 "Postcode <pc> wasn't found. …" or "… has no map location. …"
+ *   (postcode_not_found)
+ * - /postcode/{pc} 404 "Postcode not found."
+ * - /geocode/postcode 422 not_a_postcode (the client normally refuses first)
+ * Any other 4xx (for example a /place 404 with no detail, which the client
+ * turns into "Try again") returns null, so the existing handling is unchanged.
+ * Service failures (5xx, timeout, network) return null.
+ */
+function postcodeStatusFrom(err: unknown): string | null {
+  if (!(err instanceof ApiError) || err.kind !== "http") return null;
+  const status = err.status ?? 0;
+  const message = err.message.toLowerCase();
+  if (status === 404) {
+    return /wasn't found|not found|no map location/.test(message)
+      ? SEARCH_POSTCODE_NOT_FOUND
+      : null;
+  }
+  if (status === 400 || status === 422) {
+    if (message.includes("outside scotland")) return SEARCH_POSTCODE_OUTSIDE_SCOTLAND;
+    if (message.includes("full uk postcodes only")) return SEARCH_POSTCODE_NOT_FOUND;
+    return null;
+  }
+  return null;
+}
+
 function searchFailureFrom(err: ApiError): LookupFailure | null {
   if (err.kind === "aborted") return null;
   if (err.kind === "timeout" || err.kind === "network") {
@@ -1124,6 +1163,8 @@ export default function ScotlandMap() {
   const [searchNoMatch, setSearchNoMatch] = useState(false);
   /** SEARCH-EMPTY-COPY-1: line shown after an empty search submit. */
   const [searchEmptyNote, setSearchEmptyNote] = useState<string | null>(null);
+  /** SEARCH-OUTSIDE-POSTCODE-1: inline role="status" under search; cleared on edit. */
+  const [searchPostcodeNote, setSearchPostcodeNote] = useState<string | null>(null);
   const [searchFocused, setSearchFocused] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [liveMessage, setLiveMessage] = useState("");
@@ -1603,6 +1644,7 @@ export default function ScotlandMap() {
         opts: withoutGeneration(opts),
       };
       setSearchLookupError(null);
+      setSearchPostcodeNote(null);
       setPlaceLookupError(null);
       setCardRetryAutoFocus(false);
       const map = mapRef.current;
@@ -2247,6 +2289,19 @@ export default function ScotlandMap() {
   function noteSearchCatch(err: unknown, generation: number) {
     if (generation !== lookupGen.current) return;
     if (err instanceof ApiError && err.kind === "aborted") return;
+    const postcodeNote = postcodeStatusFrom(err);
+    if (postcodeNote) {
+      // SEARCH-OUTSIDE-POSTCODE-1 (/place path): inline status, no backend text,
+      // and no sea sentence for a postcode that is simply outside Scotland.
+      setSearchLookupError(null);
+      setError(null);
+      setSuggestNote(null);
+      setSuggestions([]);
+      setActiveSuggest(-1);
+      setSuggesting(false);
+      setSearchPostcodeNote(postcodeNote);
+      return;
+    }
     if (err instanceof ApiError) {
       const failure = searchFailureFrom(err);
       if (failure) {
@@ -2282,6 +2337,7 @@ export default function ScotlandMap() {
     clearSuggestions();
     setError(null);
     setSearchLookupError(null);
+    setSearchPostcodeNote(null);
     if (!looksLikeFullPostcode(q)) {
       // Refuse line under the search box (error alone only shows in the place card).
       setSuggestNote(POSTCODES_ONLY);
@@ -2320,6 +2376,14 @@ export default function ScotlandMap() {
           return;
         }
       }
+      const postcodeNote = postcodeStatusFrom(err);
+      if (postcodeNote) {
+        // SEARCH-OUTSIDE-POSTCODE-1: say why under search; never show backend text.
+        setSearchLookupError(null);
+        setError(null);
+        setSearchPostcodeNote(postcodeNote);
+        return;
+      }
       setSearchLookupError(null);
       setError(visitorFacingError(err));
     } finally {
@@ -2356,6 +2420,7 @@ export default function ScotlandMap() {
       setLoading(true);
       setError(null);
       setSearchLookupError(null);
+      setSearchPostcodeNote(null);
       try {
         await inspectRef.current(coords.lat, coords.lng, {
           fly: true,
@@ -2381,6 +2446,7 @@ export default function ScotlandMap() {
     setLoading(true);
     setError(null);
     setSearchLookupError(null);
+    setSearchPostcodeNote(null);
     clearSuggestions();
     try {
       const response = await placeLookupFetch(
@@ -2591,6 +2657,7 @@ export default function ScotlandMap() {
   };
 
   const clearQuery = () => {
+    setSearchPostcodeNote(null);
     suggestGen.current += 1;
     if (suggestTimer.current) clearTimeout(suggestTimer.current);
     setQuery("");
@@ -6347,6 +6414,7 @@ export default function ScotlandMap() {
             onChange={(event) => {
               setQuery(event.target.value);
               setSearchNoMatch(false);
+              setSearchPostcodeNote(null);
               setSearchEmptyNote(null);
               setSearchLookupError(null);
               scheduleSuggest(event.target.value);
@@ -6441,6 +6509,16 @@ export default function ScotlandMap() {
             aria-live="polite"
           >
             {searchEmptyNote}
+          </p>
+        ) : null}
+        {searchPostcodeNote ? (
+          <p
+            className="search-empty-submit"
+            data-testid="search-postcode-note"
+            role="status"
+            aria-live="polite"
+          >
+            {searchPostcodeNote}
           </p>
         ) : null}
         {(suggestions.length > 0 || suggestNote || suggesting) && (
